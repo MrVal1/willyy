@@ -1712,7 +1712,18 @@ const THEMES = [
 
 // --- COMPOSANTS ---
 
-const NavButton = ({ icon: Icon, label, active, onClick }) => (
+// --- COMPOSANTS ---
+
+// 1. On définit la "forme" des données attendues (Interface)
+interface NavButtonProps {
+  icon: React.ElementType; // C'est un composant icône (Lucide)
+  label: string; // C'est du texte
+  active: boolean; // C'est vrai ou faux
+  onClick: () => void; // C'est une fonction (clic)
+}
+
+// 2. On applique ces types au composant
+const NavButton = ({ icon: Icon, label, active, onClick }: NavButtonProps) => (
   <button
     onClick={onClick}
     className={`flex items-center space-x-2 px-4 py-3 rounded-xl transition-all duration-300 w-full md:w-auto mb-2 md:mb-0
