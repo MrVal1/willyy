@@ -1711,18 +1711,16 @@ const THEMES = [
 ];
 
 // --- COMPOSANTS ---
-
 // --- COMPOSANTS ---
 
-// 1. On définit la "forme" des données attendues (Interface)
+// Correction NavButton
 interface NavButtonProps {
-  icon: React.ElementType; // C'est un composant icône (Lucide)
-  label: string; // C'est du texte
-  active: boolean; // C'est vrai ou faux
-  onClick: () => void; // C'est une fonction (clic)
+  icon: React.ElementType;
+  label: string;
+  active: boolean;
+  onClick: () => void;
 }
 
-// 2. On applique ces types au composant
 const NavButton = ({ icon: Icon, label, active, onClick }: NavButtonProps) => (
   <button
     onClick={onClick}
@@ -1738,13 +1736,21 @@ const NavButton = ({ icon: Icon, label, active, onClick }: NavButtonProps) => (
   </button>
 );
 
-const SectionTitle = ({ children }) => (
+// Correction SectionTitle (Type pour children)
+const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-purple-300 mb-6 text-center">
     {children}
   </h2>
 );
 
-const Card = ({ children, className = "" }) => (
+// Correction Card (Type pour children et className optionnel)
+const Card = ({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) => (
   <div
     className={`bg-slate-800/80 backdrop-blur-md border border-slate-700 p-6 rounded-2xl shadow-xl ${className}`}
   >
@@ -1853,8 +1859,21 @@ const MatchSection = () => (
   </div>
 );
 
-const RandomGenerator = ({ title, data, icon: Icon, type }) => {
-  const [currentItem, setCurrentItem] = useState(null);
+// Correction RandomGenerator (Types ajoutés)
+interface RandomGeneratorProps {
+  title: string;
+  data: any[]; // On accepte un tableau d'objets variés
+  icon: React.ElementType;
+  type: string;
+}
+
+const RandomGenerator = ({
+  title,
+  data,
+  icon: Icon,
+  type,
+}: RandomGeneratorProps) => {
+  const [currentItem, setCurrentItem] = useState<any>(null); // State typé en any
   const [isAnimating, setIsAnimating] = useState(false);
 
   const pickRandom = () => {
@@ -1863,10 +1882,9 @@ const RandomGenerator = ({ title, data, icon: Icon, type }) => {
       const random = data[Math.floor(Math.random() * data.length)];
       setCurrentItem(random);
       setIsAnimating(false);
-    }, 300); // Petit délai pour l'effet
+    }, 300);
   };
 
-  // Initial load
   useEffect(() => {
     if (!currentItem) pickRandom();
   }, []);
@@ -1934,7 +1952,8 @@ const RandomGenerator = ({ title, data, icon: Icon, type }) => {
 
 // --- APP PRINCIPALE ---
 
-const WelcomeScreen = ({ onStart }) => (
+// Correction WelcomeScreen (Type pour onStart)
+const WelcomeScreen = ({ onStart }: { onStart: () => void }) => (
   <div className="text-center space-y-8 py-12 animate-fadeIn">
     <div className="inline-block p-6 rounded-full bg-slate-800/50 border border-slate-700 mb-4 shadow-2xl shadow-indigo-500/20">
       <Theater size={80} className="text-indigo-500" />
@@ -1996,7 +2015,7 @@ export default function App() {
           />
         );
       default:
-        return <WelcomeScreen />;
+        return <WelcomeScreen onStart={() => setCurrentSection("warmup")} />;
     }
   };
 
